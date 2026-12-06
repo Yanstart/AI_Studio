@@ -1,0 +1,52 @@
+{
+  "_doc": "Politique de l'orchestrateur Claude -> Gemini. Lue par orch.py et les hooks. Modifiable par l'utilisateur uniquement.",
+  "agy": {
+    "bin": "~/.gemini/bin/agy.exe",
+    "default_model": "gemini-4-hydrogen-medium",
+    "quota_floor_pct": {
+      "_doc": "Sous ce % restant (fenetre 5 h ou hebdo), le modele est refuse. Les modeles absents de la liste ont 10.",
+      "gemini-4-carbon": 40,
+      "gemini-4-neon-high": 30,
+      "gemini-4-neon-xhigh": 40,
+      "gemini-4-hydrogen-xhigh": 30,
+      "gemini-4-hydrogen-high": 20,
+      "gemini-4-hydrogen-low": 5
+    },
+    "max_runs_per_day": 60
+  },
+  "api": {
+    "daily_budget_usd": 2.0,
+    "per_call_max_usd": 0.5,
+    "agents_require_confirm": true,
+    "prices_per_mtok": {
+      "_doc": "USD par million de tokens [entree, sortie+reflexion]. Source: docs Gemini 2026-12-06.",
+      "gemini-4-carbon": [2.0, 10.0],
+      "gemini-4-argon": [2.0, 10.0],
+      "gemini-4-neon": [3.0, 15.0],
+      "gemini-4-hydrogen": [1.5, 7.5],
+      "gemini-3.5-flash-lite": [0.3, 2.5],
+      "_agent_default": [1.5, 7.5],
+      "_unknown": [3.0, 15.0]
+    }
+  },
+  "edit": {
+    "require_git": true,
+    "require_allowlist": true,
+    "never_allow": [".env", ".env.*", "*.pem", "*.key", "id_rsa*", "credentials*.json", "secrets*", ".git/*", ".claude/*", ".mcp.json"]
+  },
+  "sensitive_files": [".env", ".env.*", "*.pem", "*.key", "id_rsa", "id_ed25519", "credentials*.json", "service-account*.json", "*.pfx", "*.p12"],
+  "secret_patterns": [
+    "AIza[0-9A-Za-z_\\-]{35}",
+    "sk-[A-Za-z0-9_\\-]{20,}",
+    "sk-ant-[A-Za-z0-9_\\-]{20,}",
+    "ghp_[A-Za-z0-9]{36}",
+    "github_pat_[A-Za-z0-9_]{40,}",
+    "xox[baprs]-[A-Za-z0-9\\-]{10,}",
+    "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    "AKIA[0-9A-Z]{16}"
+  ],
+  "verification": {
+    "verifier_agent": "gemini-verificateur",
+    "pending_max_age_hours": 24
+  }
+}

@@ -1,0 +1,15 @@
+# Registre local des exécutions : briefs et réponses peuvent contenir du code ou des données privées
+orchestrator/runs/
+orchestrator/worktrees/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets (ne doivent jamais exister ici : la clé est dans le coffre Windows)
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
