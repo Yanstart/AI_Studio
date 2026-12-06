@@ -34,7 +34,15 @@
     "require_allowlist": true,
     "never_allow": [".env", ".env.*", "*.pem", "*.key", "id_rsa*", "credentials*.json", "secrets*", ".git/*", ".claude/*", ".mcp.json"]
   },
-  "sensitive_files": [".env", ".env.*", "*.pem", "*.key", "id_rsa", "id_ed25519", "credentials*.json", "service-account*.json", "*.pfx", "*.p12"],
+  "sensitive_files": [".env", ".env.*", "*.pem", "*.key", "id_rsa", "id_ed25519", "credentials*.json", "service-account*.json", "*.pfx", "*.p12",
+                      "*patient*", "*.hl7", "*.dcm", "*.fhir.json", "*.ndjson", "*dossier*medical*", "*export*sante*"],
+  "_personal_doc": "Données personnelles ou de santé : jamais vers Gemini sans accord explicite (CGU Antigravity § 5 : relecture humaine ; CGU API : pas d'usage clinique ; RGPD art. 9). Refus sauf --ack-sensitive.",
+  "personal_patterns": {
+    "niss_belge": "\\b\\d{2}[.\\s]?\\d{2}[.\\s]?\\d{2}[-\\s]?\\d{3}[.\\s]?\\d{2}\\b",
+    "iban": "\\b[A-Z]{2}\\d{2}(?:\\s?[A-Z0-9]{4}){3,7}\\b",
+    "fhir_patient": "\"resourceType\"\\s*:\\s*\"(Patient|Observation|Condition|MedicationRequest|DiagnosticReport|Encounter)\"",
+    "hl7_v2_pid": "(^|\\n)PID\\|"
+  },
   "secret_patterns": [
     "AIza[0-9A-Za-z_\\-]{35}",
     "sk-[A-Za-z0-9_\\-]{20,}",

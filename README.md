@@ -32,6 +32,7 @@ elles sont imposées par des hooks.
 | Quota et budget maîtrisés | `orch.py` lit `agy usage`, applique les seuils et budgets de `policy.json` ; agents payants sur accord explicite |
 | Droits d'édition bornés | `--mode edit` : dépôt git + liste blanche `--allow` ; Gemini travaille dans un worktree séparé ; fichiers sensibles interdits |
 | Pas de fuite de secrets | briefs, réponses et diffs scannés ; répertoire contenant `.env`/clés refusé sauf accord |
+| Pas de données personnelles ou de santé | briefs scannés (NISS, IBAN, FHIR clinique, HL7) et répertoires (exports patients, DICOM…) : refus sauf accord explicite. Raisons : relecture humaine possible côté Antigravity, usage clinique interdit par les CGU de l'API, RGPD art. 9 (voir `skills/gemini-executant/references/conditions.md`) |
 | Séparation des tâches | verdict `verified`/`rejected` réservé au sous-agent `gemini-verificateur` (`agent_type` du hook) ; `merge` réservé à l'orchestrateur |
 | Pas d'oubli de vérification | hook `Stop` |
 | Verdict périmé invalidé | si le diff change après le verdict, il est révoqué |
@@ -48,6 +49,7 @@ orchestrator/        orch.py (CLI), policy.json (seuils, budgets, motifs de secr
 skills/              gemini-executant : protocole + référence des modèles (references/modeles.md)
 agents/              gemini-verificateur.md : prompt du vérificateur
 tests/test_guard.py  banc de test du garde-fou (31 cas)
+tests/test_policy.py motifs secrets / données personnelles et santé (18 cas)
 install.ps1          liens symboliques vers ~/.claude + hooks dans settings.json
 ```
 

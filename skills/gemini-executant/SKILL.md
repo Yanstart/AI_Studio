@@ -32,6 +32,21 @@ description: Claude orchestre, Gemini exécute, un vérificateur indépendant va
 Ne pas déléguer : tâche plus courte que son brief, décisions de l'utilisateur, secrets,
 actions irréversibles ou tournées vers l'extérieur.
 
+### Données : ce qui ne part jamais chez Gemini
+
+Conditions d'utilisation lues le 2026-12-06 (détails : `references/conditions.md`) :
+- **Antigravity** (voie `run`) : Google peut utiliser les interactions pour améliorer ses produits et
+  les faire **relire par des humains** (télémétrie active par défaut). L'appel headless comme
+  sous-agent est explicitement permis (§ 6) ; ne jamais toucher aux jetons OAuth d'Antigravity.
+- **API** (voie `api`) : depuis l'EEE/Suisse/UK, pas d'entraînement même sur quota gratuit ;
+  **usage clinique et conseil médical interdits** ; ne jamais contourner une confirmation humaine.
+
+Donc : aucun secret (refus absolu), et aucune donnée personnelle ou de santé (NISS, IBAN,
+ressources FHIR cliniques, HL7, DICOM, exports patients). `orch.py` refuse ces briefs et ces
+répertoires ; `--ack-sensitive` seulement après accord **explicite** de l'utilisateur, de
+préférence sur des données anonymisées ou synthétiques. Projet e-santé : Gemini peut aider sur
+le code et des données synthétiques, jamais dans une décision clinique.
+
 ## 2. Choisir la voie et le modèle (détails : `references/modeles.md`)
 
 **Voie agy (défaut, quota du compte, gratuit)** — `$O run` :

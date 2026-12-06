@@ -100,6 +100,12 @@ def read_brief(a):
     leaks = find_secrets(text)
     if leaks:
         die("le brief contient ce qui ressemble à un secret — retire-le avant d'envoyer à Gemini", patterns=leaks)
+    # Données personnelles / de santé : refus par défaut (secrets = refus absolu, ici accord possible).
+    personal = [k for k, p in POLICY.get("personal_patterns", {}).items() if re.search(p, text)]
+    if personal and not getattr(a, "ack_sensitive", False):
+        die("le brief semble contenir des données personnelles ou de santé. Antigravity : relecture humaine "
+            "possible ; API : usage clinique interdit ; RGPD art. 9. Anonymise/synthétise les données, ou obtiens "
+            "l'accord explicite de l'utilisateur puis relance avec --ack-sensitive.", detected=personal)
     return text
 
 def new_run(kind, a, brief):
@@ -525,7 +531,7 @@ def main():
     p.add_argument("--schema"); p.add_argument("--criteria"); p.add_argument("--tools", nargs="*")
     p.add_argument("--max-output", type=int, default=8192); p.add_argument("--background", action="store_true")
     p.add_argument("--timeout", type=int, default=1800); p.add_argument("--confirm-cost", action="store_true")
-    p.add_argument("--max-usd", type=float, default=1.0)
+    p.add_argument("--max-usd", type=float, default=1.0); p.add_argument("--ack-sensitive", action="store_true")
 
     g = sp.add_parser("gate"); g.add_argument("id"); g.add_argument("--tests")
     g.add_argument("--test-timeout", type=int, default=600)
